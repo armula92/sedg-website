@@ -68,40 +68,13 @@ ISSUES = [
   check=["담당 부서와 결정 권한","예산 과목과 계약 방식","결과를 공개할 범위"], lab="toolkit"),
 ]
 
-LABS = [
- dict(id="pdlab", name="공공디자인 실험실", en="Public Design Lab", role="문제를 찾고 현장에서 빠르게 실험합니다",
-  body="차량 위주의 틈새공간과 이면도로 같은 일상의 장소에 임시로 적용하고, 관찰하고, 고칩니다. 강남구와 용산구에서 진행했습니다.",
-  who="지방자치단체, 공공기관", state="수행 사례 있음", cases=["gangnam-lab","yongsan-safe-bridge","hwawon-rooftop"], url=""),
- dict(id="publicin", name="Public-in", en="Public-in", role="기업과 공공가치를 잇습니다",
-  body="기업의 사회공헌을 시민이 쓰는 시설과 프로그램으로 바꿉니다. 필요한 순간, 필요한 자리에 들어가는 팝업형 공공시설을 실험합니다.",
-  who="기업, 지방자치단체", state="웹사이트 공개", cases=["chaka-playground","mobile-public-space"], url="https://www.armula.com/public-in/"),
- dict(id="safety", name="Safety by Design", en="Safety by Design", role="행동과 환경으로 안전을 바꿉니다",
-  body="산업현장과 생활공간의 위험을 진단하고, 알아차리고 멈추게 하는 디자인을 개발합니다.",
-  who="산업체, 시설 운영기관", state="수행 사례 있음", cases=["industrial-safety","suwon-safe-alley","market-fire-safety"], url=""),
- dict(id="toolkit", name="Public Design Toolkit", en="Public Design Toolkit", role="실무자의 기획을 돕습니다",
-  body="어디에, 누구를 위해, 무엇을, 어떻게 할지 차례로 고르며 사업의 틀을 잡는 도구입니다.",
-  who="공무원, 시민 워크숍", state="웹사이트 공개", cases=["chungnam-plan","seocho-toolkit"], url="https://www.armula.com/incheon-ai-toolkit/"),
- dict(id="publicai", name="Public AI", en="Public AI", role="행정의 전문 판단을 지원합니다",
-  body="기획서 초안, 관련 기준 찾기, 심의 전 점검처럼 반복되는 업무를 돕습니다. 최종 판단은 권한을 가진 사람이 합니다.",
-  who="공무원, 공공기관", state="준비 중", cases=[], url=""),
- dict(id="bansang", name="공공디자인 반상회", en="Neighbourhood Table", role="주민과 문제를 함께 풉니다",
-  body="생활의 불편을 모으고, 대안을 고르고, 작은 실험의 결과를 다시 나누는 지역 참여 프로그램입니다.",
-  who="주민, 지방자치단체", state="준비 중", cases=[], url=""),
- dict(id="impact", name="Policy Impact Lab", en="Policy Impact Lab", role="효과를 측정하고 정책과 잇습니다",
-  body="사업 전에 무엇을 잴지 정하고, 적용 전후를 비교합니다. 확인한 것과 아직 모르는 것을 함께 기록합니다.",
-  who="공공기관, 연구기관", state="준비 중", cases=[], url=""),
- dict(id="pd365", name="Public Design 365", en="Public Design 365", role="다음 의제를 발견하고 해석합니다",
-  body="세계의 변화에서 공공디자인의 질문을 찾고, 독자와 가설을 나누는 지식 프로그램입니다.",
-  who="전문가, 기관, 시민", state="준비 중", cases=[], url=""),
-]
-
 def C(slug,title,issue,stage,place,when,client,means,p,s,i,v,c,h="",e="",imgs=(),also=(),src=""):
     return dict(slug=slug,title=title,issue=issue,stage=stage,place=place,when=when,client=client,means=means,
                 p=p,h=h,s=s,i=i,e=e,v=v,c=c,imgs=list(imgs),also=list(also),src=src)
 
 # 의제를 대표하는 사진: 의제 → (프로젝트, 사진 순서)
 ISSUE_PHOTO = {"ageing": ("mobile-public-space", 0), "safety": ("yongsan-safe-bridge", 0), "climate": ("gangnam-lab", 1),
-               "regional": ("siheung-rewave", 0), "conflict": ("gangnam-lab", 0), "capacity": ("dongdaemun-plan", 0)}
+               "regional": ("siheung-rewave", 0), "conflict": ("mental-care", 1), "capacity": ("dongdaemun-plan", 0)}
 
 # 스튜디오에서 사례를 찾을 때 더하는 낱말(본문에 없는 비슷한 말)
 TAGS = {"dongjak-landscape": "고령 어르신 노인 쉼터 휴게 의자 버스 승강장 횡단 보행", "asan-plan": "고령 어르신 버스 승강장 정류장 휴게 폭염 무장애 관광",

@@ -5,13 +5,12 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const menu = $(".menu"), nav = $("#nav");
 menu.onclick = () => { const o = nav.classList.toggle("open"); menu.setAttribute("aria-expanded", o); menu.textContent = o ? "닫기" : "메뉴"; };
 
-// 의제 탭
-const tabs = $$("[role=tab]");
-const pick = t => tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; $("#" + x.getAttribute("aria-controls")).hidden = !on; });
-tabs.forEach((t, i) => {
-  t.onclick = () => pick(t);
-  t.onkeydown = e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; pick(n); n.focus(); };
-});
+// 툴킷: 네 가지를 골라 사업의 한 문장을 만든다
+const picker = $("#picker");
+if (picker) {
+  const say = () => { const [w, p, v, h] = $$("select", picker).map(x => x.value); $("output", picker).textContent = `${w}에서 ${p}에게 ${v} ${h} 제공하는 사업`; };
+  picker.onchange = say; say();
+}
 
 // 프로젝트 필터 (projects.html?issue=safety 로 바로 열 수 있다)
 const filters = $(".filters");
@@ -22,8 +21,6 @@ if (filters) {
     $$("[data-issues]").forEach(c => { c.hidden = (f && !c.dataset.issues.split(" ").includes(f)) || (s && c.dataset.stage !== s); n += !c.hidden; });
     $$("[data-f]", filters).forEach(b => b.setAttribute("aria-pressed", b.dataset.f === f));
     $$("[data-s]", filters).forEach(b => b.setAttribute("aria-pressed", b.dataset.s === s));
-    $(".grid").hidden = !$(".grid > :not([hidden])");
-    $(".tlist").parentElement.hidden = !$(".tlist > :not([hidden])");
     $(".count").textContent = n ? `프로젝트 ${n}건` : "조건에 맞는 프로젝트가 없습니다. 의제나 단계를 바꿔 보세요.";
   };
   filters.onclick = e => { const b = e.target.closest("button"); if (!b) return; if ("f" in b.dataset) f = b.dataset.f; else s = b.dataset.s; draw(); };
